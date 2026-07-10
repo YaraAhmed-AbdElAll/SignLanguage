@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignLang — Real-time Sign Language Recognition</title>
+  <meta name="description" content="Professional real-time ASL fingerspelling recognition powered by MediaPipe and TensorFlow." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="brand">
+        <div class="brand-icon">👋</div>
+        <div class="brand-text">
+          <h1>SignLang</h1>
+          <p class="brand-subtitle">Professional ASL Recognition</p>
+        </div>
+      </div>
+      <div class="status-indicator">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application -->
+  <main class="container">
+    <div class="layout">
+      <!-- Primary: Camera & Analysis Section -->
+      <section class="camera-section">
+        <!-- Video Feed with Overlay -->
+        <div class="video-wrapper">
+          <div class="video-container">
+            <video id="video" playsinline></video>
+            <canvas id="overlay"></canvas>
+            <div class="viewfinder"></div>
+            <div class="camera-hint" id="videoHint">
+              <div class="hint-content">
+                <p class="hint-icon">📷</p>
+                <p class="hint-text">Enable camera to start recognition</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detection Display & Metrics -->
+        <div class="readout-bar">
+          <!-- Large Letter Display -->
+          <div class="letter-display">
+            <div class="letter-box">
+              <div class="detected-letter" id="letter">–</div>
+              <span class="letter-label">Current</span>
+            </div>
+          </div>
+
+          <!-- Real-time Metrics -->
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-header">
+                <span class="metric-label">Confidence</span>
+                <span class="metric-value" id="confVal">0%</span>
+              </div>
+              <div class="metric-bar">
+                <div class="metric-fill" id="confBar"></div>
+              </div>
+            </div>
+
+            <div class="metric">
+              <div class="metric-header">
+                <span class="metric-label">Stability</span>
+                <span class="metric-value" id="stabVal">0%</span>
+              </div>
+              <div class="metric-bar">
+                <div class="metric-fill" id="stabBar"></div>
+              </div>
+            </div>
+
+            <div class="metric">
+              <div class="metric-header">
+                <span class="metric-label">Performance</span>
+                <span class="metric-value" id="fps">0 FPS</span>
+              </div>
+              <div class="metric-stat">
+                <span>Hand: <strong id="hand">–</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Secondary: Control Panel -->
+      <aside class="control-panel">
+        <!-- Text Output Card -->
+        <div class="output-card">
+          <h2 class="card-title">Recognized Text</h2>
+          <div class="text-output" id="word"></div>
+          <p class="output-hint">Hold signs steady for recognition</p>
+        </div>
+
+        <!-- Primary Actions -->
+        <div class="button-group">
+          <button class="btn btn-primary" id="startBtn">
+            <span class="btn-icon">▶</span> Start Camera
+          </button>
+          <button class="btn btn-secondary" id="stopBtn" disabled>
+            <span class="btn-icon">⏹</span> Stop Camera
+          </button>
+        </div>
+
+        <!-- Text Control -->
+        <div class="button-row">
+          <button class="btn btn-ghost" id="spaceBtn">Space</button>
+          <button class="btn btn-ghost" id="backBtn">← Back</button>
+          <button class="btn btn-ghost btn-danger" id="clearBtn">Clear</button>
+        </div>
+
+        <!-- Configuration -->
+        <details class="settings-panel">
+          <summary>
+            <span class="settings-icon">⚙</span>
+            <span>Settings</span>
+          </summary>
+          <div class="settings-content">
+            <div class="form-group">
+              <label for="backendUrl">Backend URL</label>
+              <input 
+                type="text" 
+                id="backendUrl" 
+                placeholder="http://localhost:8000" 
+                value="http://localhost:8000"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="sendSize">Image Size (px)</label>
+              <input 
+                type="number" 
+                id="sendSize" 
+                min="64" 
+                max="512" 
+                step="32" 
+                value="224"
+              />
+            </div>
+
+            <p class="settings-hint">
+              Recognizes 24 static ASL letters (A-Z, excluding J & Z which require motion)
+            </p>
+          </div>
+        </details>
+
+        <!-- Status Legend -->
+        <div class="legend">
+          <div class="legend-item">
+            <span class="legend-dot green"></span>
+            <span>Hand Detected</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot gold"></span>
+            <span>Recognizing</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot gray"></span>
+            <span>Waiting</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>SignLang • Powered by MediaPipe & TensorFlow.js • Real-time Sign Language Recognition</p>
+  </footer>
+
+  <span id="sourceTag" class="source-tag"></span>
+  <script src="app.js"></script>
+</body>
+</html>
